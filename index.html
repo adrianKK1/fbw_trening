@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1110">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FBW">
+  <title>FBW Trening</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>FBW <span class="muted" id="phaseLabel"></span></h1>
+      <div class="top-actions">
+        <button class="icon-btn" id="rulesBtn" aria-label="Zasady planu">Zasady</button>
+        <button class="icon-btn" id="menuBtn" aria-label="Kopia zapasowa i ustawienia">⋯</button>
+      </div>
+    </div>
+    <nav class="weeks" id="weeks" aria-label="Tydzień"></nav>
+    <div class="days" role="tablist" aria-label="Trening">
+      <button role="tab" data-day="A">Trening A1</button>
+      <button role="tab" data-day="B">Trening B1</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="banner" id="banner"></section>
+    <div id="list"></div>
+    <p class="footnote">Tempo: opuszczanie – pauza na dole – podnoszenie – pauza na górze. X = maksymalnie dynamicznie.
+      Filmy grają wyciszone, żeby nie przerywać muzyki.</p>
+  </main>
+
+  <div class="timer" id="timer">
+    <div class="timer-idle">
+      <span class="timer-label">Przerwa</span>
+      <button data-sec="60">1:00</button>
+      <button data-sec="120">2:00</button>
+      <button data-sec="180">3:00</button>
+    </div>
+    <div class="timer-run">
+      <span class="timer-time" id="timerTime">0:00</span>
+      <button data-add="30">+30 s</button>
+      <button class="timer-stop" id="timerStop">Stop</button>
+    </div>
+  </div>
+
+  <dialog id="rulesDlg" class="sheet">
+    <form method="dialog"><button class="close" aria-label="Zamknij">✕</button></form>
+    <h2>Zasady planu</h2>
+    <h3>Superserie</h3>
+    <p>Ta sama cyfra (1A i 1B) = superseria: <b>1A → ~1 min → 1B → ~3 min → 1A…</b>
+      Między seriami tego samego ćwiczenia minimum 3 minuty. Superseria jest opcjonalna, np. gdy maszyna jest zajęta.</p>
+    <h3>RIR</h3>
+    <p>Powtórzenia w zapasie po skończonej serii. RIR 2 = dałbyś radę jeszcze ~2 poprawne powtórzenia. RIR 0–1 = bardzo blisko upadku.</p>
+    <h3>Tempo</h3>
+    <p>Np. 3-1-2-0: opuszczanie 3 s, pauza na dole 1 s, podnoszenie 2 s, bez pauzy na górze.
+      <b>X</b> = podnosisz maksymalnie dynamicznie z dobrą techniką.</p>
+    <h3>Rampa</h3>
+    <p>Stała liczba powtórzeń, ciężar rośnie z serii na serię, aż seria robocza wyjdzie na RIR 1–2 (zwykle ok. 5 serii).
+      Rozgrzewka się nie liczy. Zapisuj ciężar i RIR ostatniej serii.</p>
+    <h3>Progresja</h3>
+    <ol>
+      <li>Tydzień 1: RIR 2–3 i dobór ciężarów.</li>
+      <li>Od tygodnia 2: RIR 1–2, chyba że plan mówi inaczej.</li>
+      <li>Progresujesz wyłącznie ciężarem.</li>
+      <li>Nie przekraczasz zaplanowanych powtórzeń.</li>
+      <li>Dokładasz dopiero, gdy zrobisz wszystkie serie z dobrym RIR i techniką.</li>
+      <li>Nie dochodzisz do upadku mięśniowego.</li>
+    </ol>
+  </dialog>
+
+  <dialog id="menuDlg" class="sheet">
+    <form method="dialog"><button class="close" aria-label="Zamknij">✕</button></form>
+    <h2>Twoje dane</h2>
+    <p class="muted">Ciężary i notatki są zapisywane tylko na tym telefonie. Co jakiś czas zrób kopię, żeby ich nie stracić.</p>
+    <div class="menu-actions">
+      <button id="exportBtn" class="btn">Zapisz kopię (plik)</button>
+      <label class="btn">Wczytaj kopię<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+      <button id="resetBtn" class="btn danger">Wyczyść wszystkie wpisy</button>
+    </div>
+    <p class="muted small" id="storageInfo"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
